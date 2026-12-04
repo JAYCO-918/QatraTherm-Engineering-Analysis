@@ -1,8 +1,8 @@
 # QatraTherm — Engineering Calculation Report
 
 **Report ID:** QT-ENG-001  
-**Revision:** 0.3 (Tendla reference point and PVGIS acquisition configured)  
-**Status:** In progress — PVGIS acquisition configured; no retrieved dataset or validated performance result yet  
+**Revision:** 0.5 (live weather-driven PV/PV-T model implemented; hosting setup pending)  
+**Status:** Live API integration and reduced-order simulation implemented; automated checks passed; no field validation; deployment requires repository Pages enablement  
 **Prepared:** 2026-12-04
 
 ---
@@ -221,7 +221,7 @@ The page refreshes automatically every 10 minutes and has a manual refresh contr
 
 ### 13.2 Reference module inputs
 
-The platform uses the JinkoSolar Tiger Pro JKM550M-72HL4-V, 550 Wp reference. The manufacturer's datasheet family reports Pmax temperature coefficient −0.35%/°C, NOCT 45 ± 2°C, and module dimensions approximately 2278 × 1134 mm. The exact revision and model suffix must be checked against the final selected physical module before procurement or certification. Manufacturer reference: https://jinkosolarcdn.shwebspace.com/uploads/65c081a3/JKM550-570M-72HL4-%28V)-F5-EN.pdf
+The platform uses the JinkoSolar Tiger Pro JKM550M-72HL4-V, 550 Wp reference. The manufacturer's datasheet family reports Pmax temperature coefficient −0.35%/°C, NOCT 45 ± 2°C, and module dimensions approximately 2278 × 1134 mm. The exact revision and model suffix must be checked against the final selected physical module before procurement or certification. Manufacturer reference: https://jinkosolarcdn.shwebspace.com/uploads/65c081a3/JKM550-570M-72HL4-%28V%29-F5-EN.pdf
 
 ### 13.3 Electrical and thermal calculations
 
@@ -270,3 +270,18 @@ The live API integration and interactive calculations are implemented in the sta
 A GitHub Actions workflow is committed at `.github/workflows/deploy-pages.yml` to publish the root static site to GitHub Pages on pushes to `main`. The first deployment attempt reached the configure-pages step but GitHub returned `Resource not accessible by integration` while creating the Pages site. This indicates the current GitHub Actions integration cannot enable Pages for the repository. GitHub Pages must first be enabled by a repository administrator in **Settings → Pages → Build and deployment → Source → GitHub Actions**; then rerun the workflow from the Actions tab. A Vercel project creation/deployment attempt was also rejected with HTTP 403 (permission denied), and no Vercel project is linked to this repository. No live deployment URL is therefore claimed.
 
 Open-Meteo's free endpoint is restricted to non-commercial use; its data carry CC BY 4.0 attribution requirements. It is suitable for non-commercial evaluation/prototyping under the provider's terms, but a commercial QatraTherm service must use an appropriately licensed commercial API plan or a separately licensed data provider. References: https://open-meteo.com/en/terms and https://open-meteo.com/en/pricing.
+
+
+### 14.1 Automated smoke-test result — 2026-12-04
+
+GitHub Actions validation run `47399011069` completed successfully:
+- Inline JavaScript syntax checks: **PASS**.
+- Live Open-Meteo API request for Tendla: **PASS**.
+- Current API timestamp returned: `2026-12-04 19:30` Africa/Algiers.
+- API-selected grid cell: 33.699368° N, 5.808466° E (near the requested reference coordinate).
+- Returned current air temperature: 13.6°C.
+- Returned wind speed: 0.28 m/s.
+- Returned current GHI and tilted irradiance: 0 W/m² (night-time at the returned timestamp).
+- Hourly forecast returned: 48 hours.
+
+This confirms that the API endpoint and requested variables respond successfully from the GitHub Actions runner. It does not independently verify browser CORS/rendering or validate the reduced-order PV/T physics against a physical test rig.
