@@ -201,3 +201,66 @@ No validated PVGIS extraction, annual PV baseline, PV/T simulation, or net gain 
 
 - **0.1 — 2026-12-04:** Created the independent report structure, comparison boundary, evidence policy, and calculation plan. No performance claims established.
 - **0.2 — 2026-12-04:** Added preliminary site-selection rationale for the Chott Melghir / Chott Merouane and Tendla 200 MW corridor, groundwater qualification, environmental/legal screening, candidate scoring criteria, and evidence-gathering actions. No parcel or groundwater conditions confirmed.\n- **0.3 — 2026-12-04:** Set the approximate published Tendla solar-farm point (33.7022° N, 5.8055° E) as the first PVGIS resource reference, added a reproducible SARAH3 2023 downloader, and connected the interface to a first-order PV baseline. Raw data retrieval and actual PV/T model remain pending.
+
+
+## 13. Live operating-data mode — revision 0.4
+
+The interactive platform has been changed from a historical PVGIS data viewer to a live weather-driven operating model.
+
+### 13.1 Live data source
+
+The browser requests current conditions and a rolling hourly forecast from the Open-Meteo Forecast API at the Tendla reference coordinate (33.7022° N, 5.8055° E), using Africa/Algiers local time. Requested variables include:
+- 2 m air temperature and relative humidity;
+- total cloud cover;
+- 10 m wind speed;
+- shortwave solar radiation (GHI proxy);
+- direct normal irradiance and diffuse radiation;
+- global tilted irradiance for the selected module tilt and azimuth.
+
+The page refreshes automatically every 10 minutes and has a manual refresh control. The API response timestamp, returned grid-cell coordinates and elevation are displayed. These are numerical weather-model outputs and not measurements from an on-site QatraTherm weather station. The API documentation describes its current conditions as model-based and provides hourly solar radiation components and global tilted radiation. Source: https://open-meteo.com/en/docs
+
+### 13.2 Reference module inputs
+
+The platform uses the JinkoSolar Tiger Pro JKM550M-72HL4-V, 550 Wp reference. The manufacturer's datasheet family reports Pmax temperature coefficient −0.35%/°C, NOCT 45 ± 2°C, and module dimensions approximately 2278 × 1134 mm. The exact revision and model suffix must be checked against the final selected physical module before procurement or certification. Manufacturer reference: https://jinkosolarcdn.shwebspace.com/uploads/65c081a3/JKM550-570M-72HL4-%28V)-F5-EN.pdf
+
+### 13.3 Electrical and thermal calculations
+
+The conventional PV cell temperature is estimated with a Faiman-form heat-loss relation:
+
+```
+Tcell,PV = Tamb + GPOA / (U0 + U1 * wind)
+U0 = 25 W/(m² K), U1 = 6.84 W s/(m³ K)
+```
+
+The PV DC output uses the module Pmax temperature coefficient:
+
+```
+Pdc = Pstc * (GPOA / 1000) * [1 + gammaP * (Tcell - 25)]
+```
+
+The simplified PV/T steady-state cell-temperature balance uses effective heat-exchanger conductance UA:
+
+```
+Qabsorbed = GPOA * (alpha - eta_ref)
+Tcell,PVT = [Qabsorbed + U*(Tamb) + UA*(Tin)] / (U + UA)
+Qfluid = min[UA*(Tcell,PVT - Tin), Qabsorbed, mdot*cp*(Tcell,PVT - Tin)]
+Tout = Tin + Qfluid/(mdot*cp)
+Ppump = deltaP * (mdot/rho) / eta_pump
+Pnet,PVT = Pgross,PVT - Ppump
+```
+
+This is a reduced-order steady-state model intended for live sensitivity analysis, not a validated collector simulation. UA is an effective user input, not a measured heat-exchanger coefficient. The assumed solar absorptance, convective heat-loss coefficients, pressure drop, pump efficiency, coolant inlet temperature and flow rate must be replaced by measured or manufacturer-supported values. Thermal storage, pipe losses, transient thermal capacitance, pump curve, controller consumption and water-side fouling are not yet modelled.
+
+### 13.4 Display and interpretation
+
+- The current result uses current model weather and the nearest available tilted-irradiance value; the hourly graph uses the forecast time series.
+- PV and PV/T use the same irradiance, module rating and environmental conditions.
+- PV/T net power subtracts pump electrical consumption and is allowed to become negative.
+- The model reports module-level DC power and estimated useful thermal transfer. It does not claim AC energy, potable-water output, desalination throughput, or field-measured performance.
+- The 3D scene is an illustrative Three.js concept, not a fabrication drawing or the exported Meshy model.
+
+### 13.5 Validation boundary
+
+The live API integration and interactive calculations are implemented in the static interface source. The live API endpoint could not be independently queried from this execution environment; successful live response, CORS behaviour, browser rendering and numerical runtime tests remain deployment/browser verification tasks. No live weather values or PV/T performance result are claimed in this report.
+
+- **0.4 — 2026-12-04:** Replaced the historical-only workflow with live Open-Meteo weather and solar inputs, current/forecast display, user-adjustable tilt/azimuth and thermal/hydraulic assumptions, reduced-order PV/T calculation, pump parasitic subtraction, and a 24-hour comparison chart.
