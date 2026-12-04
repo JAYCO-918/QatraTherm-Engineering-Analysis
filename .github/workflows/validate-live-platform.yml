@@ -1,0 +1,75 @@
+name: Validate QatraTherm Live Platform
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          source = pathlib.Path("index.html").read_text()
+          blocks = re.findall(r'<script([^>]*)>(.*?)</script>', source, re.S | re.I)
+          assert blocks, "No script blocks found"
+          for i, (attrs, code) in enumerate(blocks):
+              ext = ".mjs" if "type=\"module\"" in attrs else ".js"
+              pathlib.Path(f"/tmp/qatratherm-{i}{ext}").write_text(code)
+          print(f"Extracted {len(blocks)} inline script blocks")
+          PY
+          for f in /tmp/qatratherm-*.js /tmp/qatratherm-*.mjs; do
+            [ -f "$f" ] || continue
+            node --check "$f"
+          done
+      - name: Smoke-test live Open-Meteo response for Tendla
+        run: |
+          node --input-type=module <<'JS'
+          const u = new URL("https://api.open-meteo.com/v1/forecast");
+          const p = {
+            latitude: "33.7022",
+            longitude: "5.8055",
+            current: "temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,shortwave_radiation,direct_normal_irradiance,diffuse_radiation,global_tilted_irradiance",
+            hourly: "temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,shortwave_radiation,direct_normal_irradiance,diffuse_radiation,global_tilted_irradiance",
+            forecast_days: "2",
+            wind_speed_unit: "ms",
+            tilt: "25",
+            azimuth: "0",
+            timezone: "Africa/Algiers"
+          };
+          u.search = new URLSearchParams(p);
+          const response = await fetch(u);
+          if (!response.ok) throw new Error(`Open-Meteo HTTP ${response.status}`);
+          const data = await response.json();
+          if (data.error) throw new Error(data.reason);
+          const required = ["temperature_2m","relative_humidity_2m","cloud_cover","wind_speed_10m","shortwave_radiation","global_tilted_irradiance"];
+          for (const key of required) {
+            if (!(key in data.current)) throw new Error(`Missing current variable: ${key}`);
+            if (!(key in data.hourly)) throw new Error(`Missing hourly variable: ${key}`);
+          }
+          const current = data.current;
+          for (const key of required) {
+            if (typeof current[key] !== "number") throw new Error(`Non-numeric current value: ${key}`);
+          }
+          console.log(JSON.stringify({
+            status: "PASS",
+            timestamp: current.time,
+            grid: [data.latitude, data.longitude],
+            temperature_C: current.temperature_2m,
+            wind_ms: current.wind_speed_10m,
+            GHI_Wm2: current.shortwave_radiation,
+            POA_Wm2: current.global_tilted_irradiance,
+            forecast_hours: data.hourly.time.length
+          }, null, 2));
+          JS
