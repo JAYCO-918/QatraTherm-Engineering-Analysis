@@ -1,7 +1,7 @@
 # QatraTherm — Engineering Calculation Report
 
 **Report ID:** QT-ENG-001  
-**Revision:** 0.1 (baseline definition)  
+**Revision:** 0.2 (site-selection criteria added)  
 **Status:** In progress — no validated performance result yet  
 **Prepared:** 2026-12-04
 
@@ -21,13 +21,13 @@ The comparison must use the same module technology and rating, equivalent irradi
 - **QatraTherm case:** equivalent PV module with the proposed cooling/thermal-recovery arrangement.
 - **Net PV/T electricity:** PV/T electrical output minus pump, controls, and other electrical auxiliaries inside the declared system boundary.
 
-[
+\[
 E_{net,PV/T}=E_{PV/T,gross}-E_{pump}-E_{aux}
-]
+\]
 
-[
+\[
 Gain_{net}(%)=100\frac{E_{net,PV/T}-E_{PV}}{E_{PV}}
-]
+\]
 
 The energy integration interval and system boundary must be stated with every reported result.
 
@@ -81,16 +81,16 @@ Raw downloads must be preserved unchanged under `data/raw/`. Processed data must
 
 A first-order temperature-corrected power equation may be used for an initial baseline:
 
-[
+\[
 P_{DC}=P_{STC}\frac{G_{POA}}{1000}
 [1+\gamma_P(T_{cell}-25)]
-]
+\]
 
 where:
-- (P_{STC}) is module rated power at standard test conditions.
-- (G_{POA}) is plane-of-array irradiance in W/m².
-- (gamma_P) is the datasheet maximum-power temperature coefficient in 1/°C.
-- (T_{cell}) is estimated cell temperature in °C.
+- \(P_{STC}\) is module rated power at standard test conditions.
+- \(G_{POA}\) is plane-of-array irradiance in W/m².
+- \(\gamma_P\) is the datasheet maximum-power temperature coefficient in 1/°C.
+- \(T_{cell}\) is estimated cell temperature in °C.
 
 A NOCT-based cell-temperature estimate can be used only as a documented preliminary model. For the final baseline, select and document a model that accounts for mounting and wind (for example, a validated Faiman/PVsyst-type model) and verify its applicability and inputs.
 
@@ -102,15 +102,15 @@ Do not impose a fixed cooling temperature reduction.
 
 The measured coolant heat gain is:
 
-[
+\[
 \dot Q_{fluid}=\dot m c_p(T_{out}-T_{in})
-]
+\]
 
 Pump electrical power is:
 
-[
+\[
 P_{pump}=\frac{\Delta p\,\dot V}{\eta_{pump}}
-]
+\]
 
 The thermal model requires collector construction and geometry, thermal contact/resistance, flow-channel dimensions, mass/volumetric flow, inlet temperature, pressure drop, pump efficiency, and boundary conditions. Until these are known, PV/T output remains uncomputed.
 
@@ -127,6 +127,76 @@ The thermal model requires collector construction and geometry, thermal contact/
 
 No validated PVGIS extraction, annual PV baseline, PV/T simulation, or net gain is reported in revision 0.1. Results will be added only after the input data and calculation pipeline have been executed and checked.
 
-## 10. Change log
+## 10. Site Selection Rationale — preliminary screening criteria
+
+### 10.1 Objective
+
+Identify a technically and environmentally suitable QatraTherm pilot area in the El M'Ghair / Tendla region. The site search is governed by two user-defined proximity criteria:
+
+1. **Chott proximity:** the candidate area should be near Chott Melghir or Chott Merouane, because shallow groundwater is being investigated as a potential raw-water source.
+2. **Solar-infrastructure proximity:** the candidate area should be close to the large Tendla photovoltaic station, treated in this project as the **200 MW reference station** for preliminary infrastructure-oriented screening.
+
+These are screening criteria, not proof that water is available, legally abstractable, or suitable for the process.
+
+### 10.2 Groundwater qualification
+
+Proximity to a chott does **not** establish that usable groundwater is shallow at a particular parcel. Groundwater depth, seasonal fluctuation, salinity, chemistry, sustainable yield, and abstraction permissions must be confirmed using site-specific well records, hydrogeological maps, and/or a controlled field investigation.
+
+The following are therefore **not yet established**:
+- depth from ground level to the water table at a candidate parcel;
+- groundwater salinity and full ionic composition;
+- sustainable pumping rate and seasonal reliability;
+- whether the water is suitable for the proposed pretreatment, PV/T loop, or reverse-osmosis feed after conditioning.
+
+No fixed groundwater depth or water-quality value is assumed in this report.
+
+### 10.3 Environmental and land-use constraints
+
+Chott margins and wetland environments may be subject to protected-area, Ramsar, land-use, and water-abstraction restrictions. A candidate point must be screened against official protected-area boundaries and applicable Algerian authorizations before it is treated as available for construction. Avoid placing the proposed installation inside a protected wetland or ecologically sensitive zone unless competent authorities explicitly confirm that the activity is permitted.
+
+### 10.4 Solar-station reference and distance
+
+The Tendla 200 MW station is the working solar-infrastructure reference for this screening stage. Its exact official name, plant boundary, operational status, access roads, electrical interconnection conditions, and authoritative coordinates still require documentary verification. Distance must be measured from a candidate parcel to the actual plant boundary or agreed access/interconnection point—not merely to a town-centre coordinate.
+
+Being geographically close to the plant does not imply permission to connect to it, use its land, water, roads, or electrical infrastructure. Any such access requires separate technical and legal confirmation.
+
+### 10.5 Candidate-site scoring framework
+
+Candidate areas will be compared using the following criteria. No candidate is ranked yet because verified parcel-level data are not available.
+
+| Criterion | Evidence required | Current status |
+|---|---|---|
+| Distance to Chott Melghir / Chott Merouane | Verified coordinates and GIS distance | Pending |
+| Groundwater depth | Nearby well logs and/or field measurement | Pending |
+| Groundwater quality | Laboratory analysis, including salinity and relevant ions | Pending |
+| Sustainable water yield | Well test / hydrogeological assessment | Pending |
+| Distance to Tendla PV station | Verified plant boundary and candidate coordinates | Pending |
+| Land and wetland restrictions | Official cadastral, planning, and protected-area layers | Pending |
+| Flooding, salt crust, and soil conditions | Field reconnaissance and geotechnical assessment | Pending |
+| Road and utility access | Verified road/access and utility information | Pending |
+
+A candidate must first pass the environmental/legal and water-feasibility checks. Proximity scores must not compensate for a disqualifying ecological restriction or an unusable water source.
+
+### 10.6 Current site-selection decision
+
+**Decision: retain the El M'Ghair / Tendla corridor as the preliminary search area; do not select a final parcel yet.**
+
+No final installation coordinates, groundwater depth, plant-to-site distance, or site suitability claim is approved in revision 0.2. The previously discussed coordinate pair is not adopted as a verified project location.
+
+### 10.7 Next evidence-gathering actions
+
+1. Obtain an authoritative coordinate and boundary for the Tendla 200 MW PV station.
+2. Obtain official GIS boundaries for Chott Melghir and Chott Merouane, including protected-area and Ramsar designations.
+3. Collect ANRH / local water-authority well inventory and groundwater-level records for the surrounding area.
+4. Identify several candidate zones outside restricted wetland boundaries and calculate distances to both the chott edge and PV-plant boundary.
+5. For shortlisted parcels, verify groundwater depth, salinity, yield, land status, flood/salt-flat exposure, geotechnical conditions, and access.
+6. Select the PVGIS point only after the candidate site is defensibly selected; retain the exact coordinates and request parameters with the raw data.
+
+## 11. Results
+
+No validated PVGIS extraction, annual PV baseline, PV/T simulation, or net gain is reported in revision 0.2. Results will be added only after the input data and calculation pipeline have been executed and checked.
+
+## 12. Change log
 
 - **0.1 — 2026-12-04:** Created the independent report structure, comparison boundary, evidence policy, and calculation plan. No performance claims established.
+- **0.2 — 2026-12-04:** Added preliminary site-selection rationale for the Chott Melghir / Chott Merouane and Tendla 200 MW corridor, groundwater qualification, environmental/legal screening, candidate scoring criteria, and evidence-gathering actions. No parcel or groundwater conditions confirmed.
