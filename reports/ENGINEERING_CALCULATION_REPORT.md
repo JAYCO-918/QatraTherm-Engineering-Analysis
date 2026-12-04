@@ -1,8 +1,8 @@
 # QatraTherm — Engineering Calculation Report
 
 **Report ID:** QT-ENG-001  
-**Revision:** 0.2 (site-selection criteria added)  
-**Status:** In progress — no validated performance result yet  
+**Revision:** 0.3 (Tendla reference point and PVGIS acquisition configured)  
+**Status:** In progress — PVGIS acquisition configured; no retrieved dataset or validated performance result yet  
 **Prepared:** 2026-12-04
 
 ---
@@ -62,20 +62,21 @@ These are provisional transcription values, not validated project inputs.
 
 ## 5. Weather and solar-resource data
 
-Planned source: European Commission Joint Research Centre PVGIS.
+**Selected PVGIS reference point for the first platform baseline:**
+- Latitude: **33.7022° N**
+- Longitude: **5.8055° E**
+- Interpretation: approximate published WGS84 location for the Tendla 200 MW solar farm, not a surveyed module coordinate or official plant polygon centroid. It is a representative resource point only.
 
-Target analysis window: 2023–2025, subject to confirmation that the selected PVGIS 6 endpoint and radiation database provide the required hourly fields for the entire period.
+The platform now includes a PVGIS v5.3 SARAH3 hourly-data request for calendar year 2023 at this coordinate. The initial request uses a horizontal plane (tilt 0°) because the station's actual module tilt and azimuth have not yet been verified. Therefore its irradiance is not yet module-plane irradiance.
 
-Required fields:
-- Plane-of-array irradiance, with component definitions documented.
-- Ambient air temperature.
-- Wind speed, where available from the selected endpoint.
-- Timestamp and timezone.
-- Data source/database, API version, request URL, retrieval date, and any missing-data flags.
+The repository includes:
+- `scripts/fetch_pvgis.py` — reproducible downloader for raw JSON, hourly CSV, and request metadata.
+- `data/raw/README.md` — source, coordinate caveat, and execution instructions.
+- `interface/index.html` — browser-side PVGIS fetch control and first-order PV baseline view.
 
-Raw downloads must be preserved unchanged under `data/raw/`. Processed data must be reproducibly generated and stored separately.
+**Execution status:** the fetch code and interface connector are committed, but the raw PVGIS response has not yet been retrieved and archived in this environment. Do not describe the dataset as downloaded until the JSON/CSV files exist in `data/raw/`.
 
-**Important:** a PVGIS-derived series is modelled/reanalysis or satellite-derived source data, not an on-site measurement. It must not be labelled as measured QatraTherm operating data.
+The JRC states that PVGIS 6's dataset covers 2013–2024. It does not provide 2025 in that published dataset, so the initial reproducible baseline is 2023; do not invent 2025 records. PVGIS data are satellite-derived/modelled resource data, not on-site measurements.
 
 ## 6. Conventional PV baseline
 
@@ -199,4 +200,4 @@ No validated PVGIS extraction, annual PV baseline, PV/T simulation, or net gain 
 ## 12. Change log
 
 - **0.1 — 2026-12-04:** Created the independent report structure, comparison boundary, evidence policy, and calculation plan. No performance claims established.
-- **0.2 — 2026-12-04:** Added preliminary site-selection rationale for the Chott Melghir / Chott Merouane and Tendla 200 MW corridor, groundwater qualification, environmental/legal screening, candidate scoring criteria, and evidence-gathering actions. No parcel or groundwater conditions confirmed.
+- **0.2 — 2026-12-04:** Added preliminary site-selection rationale for the Chott Melghir / Chott Merouane and Tendla 200 MW corridor, groundwater qualification, environmental/legal screening, candidate scoring criteria, and evidence-gathering actions. No parcel or groundwater conditions confirmed.\n- **0.3 — 2026-12-04:** Set the approximate published Tendla solar-farm point (33.7022° N, 5.8055° E) as the first PVGIS resource reference, added a reproducible SARAH3 2023 downloader, and connected the interface to a first-order PV baseline. Raw data retrieval and actual PV/T model remain pending.
