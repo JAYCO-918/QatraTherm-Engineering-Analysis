@@ -2,116 +2,98 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QatraTherm | PV/T Energy Lab</title>
+<title>QatraTherm | Live PV/T Engineering Lab</title>
 <style>
-:root{--bg:#eef0e8;--panel:#f8f9f4;--ink:#20251f;--muted:#73796e;--line:#dce1d4;--green:#a8c96b;--deep:#253b2b;--lime:#d9ebad}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.shell{max-width:1500px;margin:auto;padding:24px 30px 34px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:750;letter-spacing:-.04em;font-size:20px}.brand span{color:#86a94b}.nav{display:flex;gap:8px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 14px;color:var(--muted);background:#f7f8f2}.pill.active{background:var(--green);border-color:var(--green);color:#263321}.status{font-size:12px;color:var(--muted)}
-h1{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.06em;font-weight:500;margin:0}.sub{color:var(--muted);margin-top:10px}.hero{display:grid;grid-template-columns:220px minmax(400px,1fr) 240px;gap:16px;align-items:stretch;margin-top:24px}
-.card{background:rgba(250,251,247,.88);border:1px solid #e1e5da;border-radius:18px;padding:17px;box-shadow:0 8px 28px #33402008}.card h3{font-size:13px;font-weight:650;margin:0 0 16px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.value{font-size:26px;letter-spacing:-.05em;font-weight:650}.unit{font-size:12px;color:var(--muted);margin-left:4px}.param{padding:11px 0;border-top:1px solid var(--line)}.param:first-of-type{border-top:0}.param label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:5px}.param strong{color:var(--ink);font-weight:600}.smallnote{font-size:11px;color:var(--muted);line-height:1.45}
-.stage{position:relative;min-height:390px;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#e4e9db,#f4f5ef 55%,#dce4d2);border:1px solid #dce2d5}.stagehead{position:absolute;z-index:2;left:20px;top:17px}.stagehead strong{display:block;font-size:14px}.stagehead span{font-size:11px;color:var(--muted)}#scene{width:100%;height:100%;min-height:390px;display:block}.stagefoot{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}.switches{display:flex;gap:6px;pointer-events:auto}.switches button,.action{border:1px solid #d6ddce;background:#f9faf5;color:#465141;border-radius:30px;padding:8px 13px;font-weight:600;font-size:11px;cursor:pointer}.switches button.active,.action.primary{background:#a8c96b;border-color:#a8c96b;color:#263321}.switches button:focus-visible,.action:focus-visible{outline:2px solid #536e34;outline-offset:2px}
-.controls{display:flex;gap:8px;pointer-events:auto}.metric{margin-bottom:16px}.metric:last-child{margin-bottom:0}.metric .value{font-size:22px}.tag{display:inline-block;border-radius:20px;background:#edf2e5;padding:4px 8px;font-size:10px;color:#60724b}
-.bottom{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-top:16px}.chart{min-height:230px}.charttop{display:flex;align-items:center;justify-content:space-between}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#8b9b77}.dot.pvt{background:#a7c968}.plot{height:140px;margin-top:12px;border:1px dashed #d5ddca;border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:20px;background:repeating-linear-gradient(0deg,transparent,transparent 34px,#e6eade 35px)}.notice{font-size:11px;color:#7a6940;background:#f5f0df;border-radius:10px;padding:10px;margin-top:12px}
-@media(max-width:1050px){.hero{grid-template-columns:190px minmax(300px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bottom{grid-template-columns:1fr}}@media(max-width:700px){.shell{padding:16px}.nav{display:none}.hero{grid-template-columns:1fr}.stage{grid-row:1;min-height:320px}.stage #scene{min-height:320px}.right{display:block}.bottom{grid-template-columns:1fr}}
+:root{--bg:#eef1e9;--card:#fbfcf8;--ink:#202820;--muted:#6d786b;--line:#dce4d6;--green:#a8c96b;--deep:#263d2d;--blue:#668ca4;--amber:#c18b50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}.shell{max-width:1560px;margin:auto;padding:22px 26px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{font-weight:800;font-size:19px;letter-spacing:-.04em}.brand b{color:#83a64c}.status{font-size:11px;color:var(--muted)}h1{font-size:clamp(32px,4vw,50px);font-weight:550;letter-spacing:-.06em;line-height:1.03;margin:0}.sub{color:var(--muted);margin-top:9px}.sitebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.chip{background:#e2ead9;border:1px solid #d4dfc9;border-radius:30px;padding:6px 11px;font-size:11px}.chip.live{background:#e1eee1;color:#2d693c}.grid{display:grid;grid-template-columns:270px minmax(360px,1fr) 280px;gap:14px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 7px 24px #273a2108}.kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}h3{font-size:13px;margin:5px 0 13px}.metric{padding:10px 0;border-top:1px solid var(--line)}.metric:first-of-type{border-top:0}.metric label{display:block;color:var(--muted);font-size:11px}.val{font-size:25px;font-weight:700;letter-spacing:-.04em}.unit{font-size:11px;color:var(--muted);margin-left:4px;font-weight:500}.small{font-size:11px;color:var(--muted)}.stage{height:410px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(145deg,#e0e8d9,#f4f6ef 58%,#d7e1d0);border:1px solid #d6dfd0}#scene{width:100%;height:100%;display:block}.stagehead{position:absolute;z-index:2;top:15px;left:17px}.stagehead strong{display:block}.stagehead span{font-size:11px;color:var(--muted)}.stagefoot{position:absolute;bottom:13px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;z-index:3}.btns{display:flex;gap:6px;flex-wrap:wrap}.btn{border:1px solid #d3ddca;background:#f9fbf6;border-radius:24px;padding:8px 12px;font-size:11px;font-weight:650;cursor:pointer;color:#43513e}.btn.active,.btn.primary{background:var(--green);border-color:var(--green)}.field{padding:9px 0;border-top:1px solid var(--line)}.field:first-of-type{border-top:0}.fieldhead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px}.fieldhead b{color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#799b4d;margin:8px 0 0}.select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.result{background:#f1f5ed;border:1px solid var(--line);border-radius:12px;padding:12px}.result .val{font-size:22px}.result .small{margin-top:3px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.compare>div{border:1px solid var(--line);border-radius:12px;padding:12px}.compare .pv{border-top:3px solid var(--blue)}.compare .pvt{border-top:3px solid var(--green)}.bottom{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:14px}.chartbox{height:235px;margin-top:8px}canvas.chart{width:100%;height:100%;display:block}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--blue)}.dot.g{background:#8bac57}.notice{background:#f7f1e5;border-radius:10px;padding:10px;margin-top:10px;color:#776342;font-size:10px}.source{font-size:10px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}.source a{color:#58734a}.foot{margin-top:14px;color:var(--muted);font-size:10px}@media(max-width:1100px){.grid{grid-template-columns:240px minmax(300px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bottom{grid-template-columns:1fr}}@media(max-width:700px){.shell{padding:15px}.grid{grid-template-columns:1fr}.stage{grid-row:1;height:330px}.right{display:block}.results{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.top .status{display:none}}
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div class="brand"><span>◈</span> QatraTherm <span class="status">/ ENERGY LAB</span></div><nav class="nav"><span class="pill active">Overview</span><span class="pill">PV vs PV/T</span><span class="pill">Engineering</span><span class="pill">Reports</span></nav><div class="status">PVGIS CONNECTOR · READY TO LOAD</div></header>
-<h1>PV/T System<br>Performance</h1><div class="sub">Explore the thermal radiator assembly and compare the electrical behaviour of a conventional PV module and QatraTherm PV/T.</div>
-<section class="hero">
-<aside class="card"><div class="kicker">Weather inputs</div><h3>PVGIS · source data</h3>
-<div class="param"><label>Global horizontal irradiance</label><div class="value" id="ghi">—<span class="unit">W/m²</span></div></div>
-<div class="param"><label>Ambient temperature</label><div class="value" id="airtemp">—<span class="unit">°C</span></div></div>
-<div class="param"><label>Wind speed</label><div class="value" id="wind">—<span class="unit">m/s</span></div></div>
-<div class="param"><label>Selected period</label><strong>2023 · PVGIS SARAH3</strong></div>
-<button id="loadPvgis" class="action primary" style="margin-top:12px">Load real PVGIS hourly data</button><p id="dataStatus" class="smallnote">Source point: 33.7022° N, 5.8055° E (approximate plant location). Fetch 2023 hourly SARAH3 data.</p><label class="smallnote" for="dayPick">Selected day</label><input id="dayPick" type="date" value="2023-06-21" min="2023-01-01" max="2023-12-31" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff">
+<header class="top"><div class="brand"><b>◈</b> QatraTherm <span class="status">/ LIVE ENGINEERING LAB</span></div><div class="status" id="connection">CONNECTING TO WEATHER API…</div></header>
+<h1>Live PV / PV-T<br>Performance Lab</h1>
+<div class="sub">Live weather-driven electrical and thermal comparison for the Tendla reference site.</div>
+<div class="sitebar"><span class="chip">Tendla · El M'Ghair · Algeria</span><span class="chip">33.7022° N · 5.8055° E · approximate reference point</span><span class="chip live" id="liveStamp">Waiting for live conditions</span><button class="btn primary" id="refresh">Refresh live data</button></div>
+<section class="grid">
+<aside class="card"><div class="kicker">Live environmental inputs</div><h3>Weather & solar conditions</h3>
+<div class="metric"><label>Global horizontal irradiance · GHI</label><div class="val" id="ghi">—<span class="unit">W/m²</span></div></div>
+<div class="metric"><label>Plane-of-array irradiance · POA</label><div class="val" id="poa">—<span class="unit">W/m²</span></div></div>
+<div class="metric"><label>Ambient temperature</label><div class="val" id="air">—<span class="unit">°C</span></div></div>
+<div class="metric"><label>Wind speed</label><div class="val" id="wind">—<span class="unit">m/s</span></div></div>
+<div class="metric"><label>Cloud cover</label><div class="val" id="cloud">—<span class="unit">%</span></div></div>
+<div class="metric"><label>Relative humidity</label><div class="val" id="rh">—<span class="unit">%</span></div></div>
+<p class="small" id="weatherStatus">Fetching latest available model conditions…</p>
+<div class="source">Provider: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noreferrer">Open-Meteo Forecast API</a>. Automatically refreshed every 10 minutes. Weather-model data, not a physical sensor at the plant.</div>
 </aside>
-<div class="stage"><div class="stagehead"><strong>PV / PV/T assembly</strong><span>Interactive 3D concept · radiator revealed behind the module</span></div><canvas id="scene"></canvas><div class="stagefoot"><div class="switches"><button id="pv" class="active">PV · standard</button><button id="pvt">PV/T · cooled</button></div><div class="controls"><button id="explode" class="action primary">Reveal radiator</button><button id="reset" class="action">Reset view</button></div></div></div>
-<aside class="card right"><div><div class="kicker">Electrical output</div><h3>Live model results</h3><div class="metric"><div class="smallnote">PV baseline · estimated DC (horizontal proxy)</div><div class="value" id="pvPower">—<span class="unit">W</span></div></div><div class="metric"><div class="smallnote">PV/T gross</div><div class="value" id="pvtGross">Pending<span class="unit">model</span></div></div><div class="metric"><div class="smallnote">PV/T net</div><div class="value" id="pvtNet">Pending<span class="unit">model</span></div></div></div><div><div class="kicker">Thermal / hydraulic</div><h3>Cooling circuit</h3><div class="metric"><div class="smallnote">PV cell temperature · NOCT estimate</div><div class="value" id="cellTemp">—<span class="unit">°C</span></div></div><div class="metric"><div class="smallnote">Coolant flow</div><div class="value">Pending<span class="unit">design</span></div></div><div class="metric"><div class="smallnote">Pump consumption</div><div class="value">Pending<span class="unit">pump curve</span></div></div></div><div><span class="tag">Awaiting validated model</span><p class="smallnote">Values remain blank until the PVGIS series, module datasheet, radiator geometry and pump curve are verified.</p></div></aside>
+<div>
+<div class="stage"><div class="stagehead"><strong>PV/T collector assembly</strong><span>Drag to rotate · scroll to zoom · switch configuration</span></div><canvas id="scene"></canvas><div class="stagefoot"><div class="btns"><button class="btn active" id="modePV">PV · standard</button><button class="btn" id="modePVT">PV/T · thermal recovery</button></div><div class="btns"><button class="btn primary" id="explode">Explode assembly</button><button class="btn" id="reset">Reset</button></div></div></div>
+<div class="results">
+<div class="result"><div class="kicker">PV cell temperature</div><div class="val" id="tcPV">—</div><div class="small">Conventional module · °C</div></div>
+<div class="result"><div class="kicker">PV/T cell temperature</div><div class="val" id="tcPVT">—</div><div class="small">Cooled module · °C</div></div>
+<div class="result"><div class="kicker">Cell cooling</div><div class="val" id="cooling">—</div><div class="small">Temperature reduction · °C</div></div>
+</div>
+</div>
+<aside class="card right"><div class="kicker">Engineering parameters</div><h3>Adjust the PV/T system</h3>
+<div class="field"><div class="fieldhead"><span>Module tilt</span><b id="tiltOut">25°</b></div><input id="tilt" type="range" min="0" max="60" value="25"></div>
+<div class="field"><div class="fieldhead"><span>Module azimuth (south = 0°)</span><b id="azOut">0°</b></div><input id="azimuth" type="range" min="-90" max="90" value="0"></div>
+<div class="field"><div class="fieldhead"><span>Coolant inlet temperature</span><b id="tinOut">25 °C</b></div><input id="tin" type="range" min="10" max="45" value="25"></div>
+<div class="field"><div class="fieldhead"><span>Coolant mass flow</span><b id="flowOut">0.050 kg/s</b></div><input id="flow" type="range" min="0.01" max="0.15" step="0.005" value="0.05"></div>
+<div class="field"><div class="fieldhead"><span>Effective heat-exchanger UA</span><b id="uaOut">100 W/K</b></div><input id="ua" type="range" min="20" max="300" step="5" value="100"></div>
+<div class="field"><div class="fieldhead"><span>Loop pressure drop</span><b id="dpOut">30 kPa</b></div><input id="dp" type="range" min="5" max="100" value="30"></div>
+<div class="field"><div class="fieldhead"><span>Pump efficiency</span><b id="etaOut">50%</b></div><input id="pumpEta" type="range" min="25" max="80" value="50"></div>
+<div class="notice">The thermal/hydraulic controls are explicit design assumptions for sensitivity analysis. Replace them with measured prototype values or a selected pump/collector datasheet before design sign-off.</div>
+</aside>
 </section>
-<section class="bottom"><div class="card chart"><div class="charttop"><div><div class="kicker">Time-series comparison</div><h3 style="margin:4px 0 0">Electrical power · one module</h3></div><div class="legend"><span><i class="dot"></i>PV baseline · available</span><span>PV/T · pending thermal model</span></div></div><canvas id="powerChart" class="plot" style="width:100%;height:180px;display:block"></canvas><div class="notice">PVGIS weather is modelled/reanalysis data, not on-site measurement. The PV curve is a first-order horizontal-plane proxy using provisional 550 Wp, NOCT 45°C and Pmax coefficient −0.35%/°C; it is not yet a station-tilt/azimuth yield result. PV/T remains pending thermal and hydraulic parameters.</div></div>
-<div class="card"><div class="kicker">Comparison boundary</div><h3>Net electrical energy</h3><div class="value" style="font-size:20px">PV/T gross − auxiliaries</div><p class="smallnote">Pump and controller electricity must be subtracted before claiming a net gain over conventional PV.</p><div class="smallnote">Reference module: JinkoSolar 550 Wp · provisional datasheet inputs; verify exact model/revision before final results.</div></div></section>
+<section class="bottom">
+<div class="card"><div class="kicker">Forecast-driven comparison</div><h3>Next 24 hours · electrical output per module</h3><div class="legend"><span><i class="dot"></i>Conventional PV</span><span><i class="dot g"></i>PV/T net after pump</span></div><div class="chartbox"><canvas id="chart" class="chart"></canvas></div><div class="source" id="chartNote">Hourly values from the latest forecast response. The PV/T line uses the same weather series and the current engineering parameters.</div></div>
+<div class="card"><div class="kicker">Live calculation results</div><h3>At current conditions</h3>
+<div class="compare"><div class="pv"><div class="small">PV DC output</div><div class="val" id="pvW">— W</div></div><div class="pvt"><div class="small">PV/T net output</div><div class="val" id="pvtW">— W</div></div></div>
+<div class="metric"><label>Useful heat recovered</label><div class="val" id="heat">—<span class="unit">Wth</span></div></div>
+<div class="metric"><label>Pump electrical consumption</label><div class="val" id="pump">—<span class="unit">W</span></div></div>
+<div class="metric"><label>PV/T net electrical gain</label><div class="val" id="gain">—<span class="unit">%</span></div></div>
+<div class="metric"><label>Coolant outlet temperature</label><div class="val" id="tout">—<span class="unit">°C</span></div></div>
+<div class="source">Reference module: JinkoSolar Tiger Pro JKM550M-72HL4-V · 550 Wp, provisional Pmax temperature coefficient −0.35%/°C, NOCT 45°C. Module inputs are editable in source and must be checked against the exact manufacturer datasheet revision.</div>
+</div>
+</section>
+<div class="foot">Model boundary: module-level DC output. Inverter, wiring, mismatch, soiling, shading, degradation and balance-of-system losses are excluded. Current weather is model-derived and may differ from on-site measurements.</div>
 </main>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-const canvas=document.querySelector('#scene'), scene=new THREE.Scene();scene.background=new THREE.Color('#e8ede1');
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(3.8,3.1,5.2);camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xffffff,0x8b967e,2));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(3,5,4);key.castShadow=true;scene.add(key);
-const group=new THREE.Group();scene.add(group);
-const frameMat=new THREE.MeshStandardMaterial({color:0x252a2b,metalness:.72,roughness:.3}),cellMat=new THREE.MeshStandardMaterial({color:0x102b45,metalness:.45,roughness:.23}),gridMat=new THREE.MeshStandardMaterial({color:0x9eb0b7,metalness:.65,roughness:.35}),metalMat=new THREE.MeshStandardMaterial({color:0x9ca8a5,metalness:.82,roughness:.3}),pipeMat=new THREE.MeshStandardMaterial({color:0xb96e3d,metalness:.75,roughness:.28});
-const panel=new THREE.Group();group.add(panel);
-const base=new THREE.Mesh(new THREE.BoxGeometry(3.3,.10,1.85),frameMat);base.position.y=.34;base.castShadow=true;panel.add(base);
-const glass=new THREE.Mesh(new THREE.BoxGeometry(3.18,.035,1.73),cellMat);glass.position.y=.41;panel.add(glass);
-for(let x=0;x<6;x++)for(let z=0;z<3;z++){const c=new THREE.Mesh(new THREE.BoxGeometry(.515,.012,.55),new THREE.MeshStandardMaterial({color:(x+z)%2?0x163b59:0x0d2942,metalness:.35,roughness:.25}));c.position.set(-1.32+x*.53,.435,-.57+z*.58);panel.add(c)}
-for(let x=0;x<=6;x++){const line=new THREE.Mesh(new THREE.BoxGeometry(.012,.014,1.72),gridMat);line.position.set(-1.59+x*.53,.445,0);panel.add(line)}
-for(let z=0;z<=3;z++){const line=new THREE.Mesh(new THREE.BoxGeometry(3.16,.014,.012),gridMat);line.position.set(0,.445,-.86+z*.575);panel.add(line)}
-const radiator=new THREE.Group();group.add(radiator);
-const plate=new THREE.Mesh(new THREE.BoxGeometry(3.05,.075,1.62),metalMat);plate.position.y=-.02;plate.castShadow=true;radiator.add(plate);
-for(let z=0;z<7;z++){const pts=[];const zz=-.68+z*.225;for(let i=0;i<=30;i++){const x=-1.4+i*(2.8/30);pts.push(new THREE.Vector3(x,.035,zz+(i%2?0:.035)))}const curve=new THREE.CatmullRomCurve3(pts);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.018,8,false),pipeMat);radiator.add(tube)}
-for(const x of [-1.53,1.53]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,.26,.08),frameMat);leg.position.set(x,.13,.72);group.add(leg)}
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xe8ede1,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;floor.receiveShadow=true;scene.add(floor);
-panel.rotation.x=-.12;panel.rotation.z=-.04;radiator.rotation.copy(panel.rotation);radiator.position.y=-.45;
-let exploded=false,mode='pv';function setMode(m){mode=m;document.querySelector('#pv').classList.toggle('active',m==='pv');document.querySelector('#pvt').classList.toggle('active',m==='pvt');radiator.visible=m==='pvt'||exploded;document.querySelector('#explode').textContent=exploded?'Hide radiator':'Reveal radiator'}
-document.querySelector('#pv').onclick=()=>setMode('pv');document.querySelector('#pvt').onclick=()=>setMode('pvt');
-document.querySelector('#explode').onclick=()=>{exploded=!exploded;radiator.visible=exploded||mode==='pvt';radiator.position.y=exploded?-.85:-.45;document.querySelector('#explode').textContent=exploded?'Close assembly':'Reveal radiator'};
-document.querySelector('#reset').onclick=()=>{camera.position.set(3.8,3.1,5.2);camera.lookAt(0,0,0);group.rotation.set(0,0,0);exploded=false;setMode('pv');radiator.position.y=-.45};
-let drag=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(!drag)return;group.rotation.y+=(e.clientX-px)*.008;group.rotation.x+=(e.clientY-py)*.005;px=e.clientX;py=e.clientY});canvas.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.06:.94);camera.position.clampLength(3,10)},{passive:true});
-function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
+const canvas=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color('#e8ede1');
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(4,3.3,5.2);camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x87947b,2));const light=new THREE.DirectionalLight(0xffffff,2.8);light.position.set(4,6,5);light.castShadow=true;scene.add(light);
+const root=new THREE.Group();scene.add(root);
+const frame=new THREE.MeshStandardMaterial({color:0x30383a,metalness:.7,roughness:.3}),cell=new THREE.MeshStandardMaterial({color:0x12334e,metalness:.4,roughness:.25}),silver=new THREE.MeshStandardMaterial({color:0xa9b4b0,metalness:.85,roughness:.25}),copper=new THREE.MeshStandardMaterial({color:0xb87345,metalness:.75,roughness:.3});
+const panel=new THREE.Group();root.add(panel);const base=new THREE.Mesh(new THREE.BoxGeometry(3.3,.11,1.9),frame);base.position.y=.32;base.castShadow=true;panel.add(base);
+const glass=new THREE.Mesh(new THREE.BoxGeometry(3.18,.025,1.78),cell);glass.position.y=.39;panel.add(glass);
+for(let x=0;x<6;x++)for(let z=0;z<3;z++){let m=new THREE.Mesh(new THREE.BoxGeometry(.51,.012,.56),new THREE.MeshStandardMaterial({color:(x+z)%2?0x17415f:0x0e2c47,metalness:.35,roughness:.25}));m.position.set(-1.32+x*.53,.412,-.58+z*.58);panel.add(m)}
+const radiator=new THREE.Group();root.add(radiator);const plate=new THREE.Mesh(new THREE.BoxGeometry(3.08,.07,1.66),silver);radiator.add(plate);
+for(let z=0;z<8;z++){const pts=[];for(let i=0;i<=36;i++){const x=-1.43+i*2.86/36;pts.push(new THREE.Vector3(x,.05,-.72+z*.205+(i%2?.025:-.025)))}const curve=new THREE.CatmullRomCurve3(pts);radiator.add(new THREE.Mesh(new THREE.TubeGeometry(curve,90,.018,8,false),copper))}
+panel.rotation.x=-.12;panel.rotation.z=-.04;radiator.rotation.copy(panel.rotation);radiator.position.y=-.5;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0xe8ede1}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;scene.add(floor);
+let exploded=false,mode='pv';function setMode(m){mode=m;document.querySelector('#modePV').classList.toggle('active',m==='pv');document.querySelector('#modePVT').classList.toggle('active',m==='pvt');radiator.visible=m==='pvt'||exploded}
+document.querySelector('#modePV').onclick=()=>setMode('pv');document.querySelector('#modePVT').onclick=()=>setMode('pvt');
+document.querySelector('#explode').onclick=()=>{exploded=!exploded;radiator.visible=exploded||mode==='pvt';radiator.position.y=exploded?-.88:-.5;document.querySelector('#explode').textContent=exploded?'Close assembly':'Explode assembly'};
+document.querySelector('#reset').onclick=()=>{root.rotation.set(0,0,0);camera.position.set(4,3.3,5.2);camera.lookAt(0,0,0);exploded=false;radiator.position.y=-.5;setMode('pv');document.querySelector('#explode').textContent='Explode assembly'};
+let drag=false,lastX=0,lastY=0;canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(drag){root.rotation.y+=(e.clientX-lastX)*.008;root.rotation.x+=(e.clientY-lastY)*.005;lastX=e.clientX;lastY=e.clientY}});canvas.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.06:.94);camera.position.clampLength(3,10)},{passive:true});
+function resize(){let r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();(function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)})();
 </script>
 <script>
-const PVGIS={lat:33.7022,lon:5.8055,year:2023,peakWp:550,noct:45,gamma:-0.0035};
-let pvgisRows=[];
-const $=id=>document.getElementById(id);
-function pvgisPower(row){
- const g=Number(row["G(i)"]??row["G(i) " ]??0),ta=Number(row.T2m??0);
- const tc=ta+((PVGIS.noct-20)/800)*g;
- const p=Math.max(0,PVGIS.peakWp*(g/1000)*(1+PVGIS.gamma*(tc-25)));
- return {g,ta,tc,p,wind:Number(row.WS10m??0)};
-}
-function showDay(){
- if(!pvgisRows.length)return;
- const day=$("dayPick").value.replaceAll("-","");
- const rows=pvgisRows.filter(r=>String(r.time||"").startsWith(day));
- if(!rows.length){$("dataStatus").textContent="No hourly rows found for "+$("dayPick").value;return}
- const vals=rows.map(pvgisPower);
- const max=vals.reduce((a,b)=>b.p>a.p?b:a,vals[0]);
- $("pvPower").innerHTML=max.p.toFixed(1)+'<span class="unit">W peak today</span>';
- $("ghi").innerHTML=vals.reduce((s,x)=>s+x.g,0)/vals.length.toFixed?.(1) || "—";
- const noon=vals.reduce((a,b)=>Math.abs(b.g-700)<Math.abs(a.g-700)?b:a,vals[0]);
- $("ghi").innerHTML=noon.g.toFixed(1)+'<span class="unit">W/m² selected sample</span>';
- $("airtemp").innerHTML=noon.ta.toFixed(1)+'<span class="unit">°C</span>';
- $("wind").innerHTML=noon.wind.toFixed(1)+'<span class="unit">m/s</span>';
- $("cellTemp").innerHTML=noon.tc.toFixed(1)+'<span class="unit">°C</span>';
- drawChart(rows.map(pvgisPower));
-}
-function drawChart(values){
- const c=$("powerChart"),ctx=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
- c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
- const pad={l:42,r:12,t:12,b:28},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,max=Math.max(100,...values.map(v=>v.p))*1.12;
- ctx.font="11px system-ui";ctx.strokeStyle="#dce3d5";ctx.fillStyle="#687160";ctx.lineWidth=1;
- for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((max*(1-i/4)).toFixed(0),5,y+4)}
- ctx.fillText("Hour of day",w/2-25,h-6);
- ctx.strokeStyle="#8b9b77";ctx.lineWidth=2.5;ctx.beginPath();
- values.forEach((v,i)=>{let x=pad.l+pw*i/Math.max(1,values.length-1),y=pad.t+ph*(1-v.p/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
- ctx.fillStyle="#53634a";ctx.fillText("PV baseline · estimated DC power (horizontal-plane proxy)",pad.l+4,12);
-}
-async function loadPVGIS(){
- const b=$("loadPvgis");b.disabled=true;b.textContent="Fetching PVGIS…";$("dataStatus").textContent="Requesting hourly irradiance and weather from the European Commission PVGIS API…";
- try{
-  const u=new URL("https://re.jrc.ec.europa.eu/api/v5_3/seriescalc");
-  Object.entries({lat:PVGIS.lat,lon:PVGIS.lon,startyear:2023,endyear:2023,outputformat:"json",components:1,angle:0,aspect:0,usehorizon:1,pvcalculation:0,raddatabase:"PVGIS-SARAH3"}).forEach(([k,v])=>u.searchParams.set(k,v));
-  const response=await fetch(u.toString());if(!response.ok)throw new Error("PVGIS HTTP "+response.status);
-  const data=await response.json();pvgisRows=data?.outputs?.hourly||[];
-  if(!pvgisRows.length)throw new Error("PVGIS returned no hourly rows. Check endpoint/database availability.");
-  const meta=data.inputs?.location||data.meta?.inputs?.location||{};
-  $("dataStatus").textContent="Loaded "+pvgisRows.length.toLocaleString()+" hourly PVGIS rows · 2023 · SARAH3 · point 33.7022, 5.8055. Irradiance requested on horizontal plane; set module tilt/orientation before final POA comparison.";
-  const dates=[...new Set(pvgisRows.map(r=>String(r.time||"").slice(0,8)))];
-  if(dates.length){const d=dates[Math.floor(dates.length/2)];$("dayPick").value=d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8)}
-  showDay();
- }catch(e){$("dataStatus").textContent="PVGIS fetch failed: "+e.message+". The page may be blocked by browser CORS/network policy; use scripts/fetch_pvgis.py to retrieve and archive the same source data."}
- finally{b.disabled=false;b.textContent="Load real PVGIS hourly data"}
-}
-$("loadPvgis").addEventListener("click",loadPVGIS);$("dayPick").addEventListener("change",showDay);
-</script>\n</body></html>
+const SITE={lat:33.7022,lon:5.8055},MODULE={pmax:550,gamma:-0.0035,noct:45,area:2.58,absorptance:.90};
+let weather=null,refreshTimer=null;
+const $=id=>document.getElementById(id),v=id=>Number($(id).value);
+const params=['tilt','azimuth','tin','flow','ua','dp','pumpEta'];
+function updateLabels(){ $('tiltOut').textContent=v('tilt')+'°';$('azOut').textContent=v('azimuth')+'°';$('tinOut').textContent=v('tin')+' °C';$('flowOut').textContent=v('flow').toFixed(3)+' kg/s';$('uaOut').textContent=v('ua')+' W/K';$('dpOut').textContent=v('dp')+' kPa';$('etaOut').textContent=v('pumpEta')+'%';}
+function apiUrl(){const u=new URL('https://api.open-meteo.com/v1/forecast');u.search=new URLSearchParams({latitude:SITE.lat,longitude:SITE.lon,current:'temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,shortwave_radiation,direct_normal_irradiance,diffuse_radiation,global_tilted_irradiance',hourly:'temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,shortwave_radiation,direct_normal_irradiance,diffuse_radiation,global_tilted_irradiance',forecast_days:2,wind_speed_unit:'ms',tilt:v('tilt'),azimuth:v('azimuth'),timezone:'Africa/Algiers'});return u}
+async function loadWeather(){const b=$('refresh');b.disabled=true;b.textContent='Updating…';$('connection').textContent='FETCHING LATEST WEATHER…';try{const res=await fetch(apiUrl(),{cache:'no-store'});if(!res.ok)throw new Error('Weather API HTTP '+res.status);const data=await res.json();if(data.error)throw new Error(data.reason||'Weather API error');weather=data;render();const t=data.current.time;$('liveStamp').textContent='MODEL UPDATED · '+t.replace('T',' ');$('connection').textContent='LIVE API CONNECTED';$('weatherStatus').textContent='Current model timestamp: '+t+' · grid cell '+data.latitude.toFixed(3)+', '+data.longitude.toFixed(3)+' · elevation '+Math.round(data.elevation)+' m';}catch(e){$('connection').textContent='API ERROR';$('weatherStatus').textContent='Could not retrieve live data: '+e.message+'. Check connection and retry.';}finally{b.disabled=false;b.textContent='Refresh live data'}}
+function findHourIndex(times,current){let target=Date.parse(current.time);let best=0,delta=Infinity;times.forEach((t,i)=>{let d=Math.abs(Date.parse(t)-target);if(d<delta){delta=d;best=i}});return best}
+function thermalModel(G,Ta,wind){const flow=v('flow'),Tin=v('tin'),UA=v('ua'),dp=v('dp')*1000,etaPump=v('pumpEta')/100,cp=4180,rho=997;const U=25+6.84*Math.max(0,wind);const etaRef=MODULE.pmax/(MODULE.area*1000);const absorbed=Math.max(0,G)*(MODULE.absorptance-etaRef);const denom=U+UA;let Tc=denom>0?(absorbed+U*Ta+UA*Tin)/denom:Ta;Tc=Math.max(Ta-5,Math.min(Ta+100,Tc));const q=Math.max(0,UA*(Tc-Tin));const qFluid=Math.min(q,Math.max(0,absorbed),flow*cp*Math.max(0,Tc-Tin));const deltaT=flow>0?qFluid/(flow*cp):0;const Tout=Tin+deltaT;const pPV=Math.max(0,MODULE.pmax*G/1000*(1+MODULE.gamma*(Ta+G/(U)-25)));const pPVTgross=Math.max(0,MODULE.pmax*G/1000*(1+MODULE.gamma*(Tc-25)));const volFlow=flow/rho;const pumpW=dp*volFlow/etaPump;return {tcPV:Ta+G/U,tcPVT:Tc,q:qFluid,tout:Tout,pPV,pPVTgross,pumpW,pPVTnet:Math.max(0,pPVTgross-pumpW),gain:pPV>0?100*((pPVTgross-pumpW)-pPV)/pPV:0};}
+function render(){if(!weather)return;const c=weather.current,h=weather.hourly,idx=findHourIndex(h.time,c);const G=Math.max(0,Number(c.shortwave_radiation)||0),poa=Math.max(0,Number(c.global_tilted_irradiance??h.global_tilted_irradiance[idx])||G),Ta=Number(c.temperature_2m)||0,wind=Number(c.wind_speed_10m)||0;const m=thermalModel(poa,Ta,wind);
+$('ghi').innerHTML=G.toFixed(0)+'<span class="unit">W/m²</span>';$('poa').innerHTML=poa.toFixed(0)+'<span class="unit">W/m²</span>';$('air').innerHTML=Ta.toFixed(1)+'<span class="unit">°C</span>';$('wind').innerHTML=(wind/3.6).toFixed(1)+'<span class="unit">m/s</span>';$('cloud').innerHTML=Number(c.cloud_cover).toFixed(0)+'<span class="unit">%</span>';$('rh').innerHTML=Number(c.relative_humidity_2m).toFixed(0)+'<span class="unit">%</span>';
+$('tcPV').textContent=m.tcPV.toFixed(1);$('tcPVT').textContent=m.tcPVT.toFixed(1);$('cooling').textContent=Math.max(0,m.tcPV-m.tcPVT).toFixed(1);$('pvW').textContent=m.pPV.toFixed(1)+' W';$('pvtW').textContent=m.pPVTnet.toFixed(1)+' W';$('heat').innerHTML=m.q.toFixed(0)+'<span class="unit">Wth</span>';$('pump').innerHTML=m.pumpW.toFixed(1)+'<span class="unit">W</span>';$('gain').innerHTML=m.gain.toFixed(1)+'<span class="unit">%</span>';$('tout').innerHTML=m.tout.toFixed(1)+'<span class="unit">°C</span>';
+const series=[];for(let i=idx;i<Math.min(idx+24,h.time.length);i++){const g=Math.max(0,Number(h.global_tilted_irradiance[i])||0),ta=Number(h.temperature_2m[i])||Ta,w=Number(h.wind_speed_10m[i])||0;series.push({time:h.time[i],...thermalModel(g,ta,w)})}drawChart(series);}
+function drawChart(data){const c=$('chart'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;ctx.scale(dpr,dpr);const w=r.width,h=r.height,p={l:42,r:12,t:18,b:28},pw=w-p.l-p.r,ph=h-p.t-p.b,max=Math.max(50,...data.flatMap(x=>[x.pPV,x.pPVTnet]))*1.12;ctx.font='10px system-ui';ctx.fillStyle='#71806b';ctx.strokeStyle='#e1e7dc';for(let j=0;j<=4;j++){let y=p.t+ph*j/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText((max*(1-j/4)).toFixed(0),5,y+3)}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();data.forEach((d,i)=>{let x=p.l+pw*i/Math.max(1,data.length-1),y=p.t+ph*(1-d[key]/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}line('pPV','#668ca4');line('pPVTnet','#8bac57');ctx.fillStyle='#71806b';if(data.length){ctx.fillText(data[0].time.slice(11,16),p.l,h-8);ctx.fillText(data[Math.floor(data.length/2)].time.slice(11,16),p.l+pw/2-10,h-8);ctx.fillText(data[data.length-1].time.slice(11,16),w-p.r-32,h-8)}}
+params.forEach(id=>$(id).addEventListener('input',()=>{updateLabels();if(id==='tilt'||id==='azimuth'){clearTimeout(window._tiltTimer);window._tiltTimer=setTimeout(loadWeather,450)}else render()}));
+$('refresh').addEventListener('click',loadWeather);updateLabels();loadWeather();refreshTimer=setInterval(loadWeather,10*60*1000);window.addEventListener('resize',()=>weather&&render());
+</script>
+</body></html>
