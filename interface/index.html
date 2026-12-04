@@ -16,21 +16,21 @@ h1{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.06em;font-we
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div class="brand"><span>◈</span> QatraTherm <span class="status">/ ENERGY LAB</span></div><nav class="nav"><span class="pill active">Overview</span><span class="pill">PV vs PV/T</span><span class="pill">Engineering</span><span class="pill">Reports</span></nav><div class="status">ENGINEERING PREVIEW · DATA NOT CONNECTED</div></header>
+<header class="top"><div class="brand"><span>◈</span> QatraTherm <span class="status">/ ENERGY LAB</span></div><nav class="nav"><span class="pill active">Overview</span><span class="pill">PV vs PV/T</span><span class="pill">Engineering</span><span class="pill">Reports</span></nav><div class="status">PVGIS CONNECTOR · READY TO LOAD</div></header>
 <h1>PV/T System<br>Performance</h1><div class="sub">Explore the thermal radiator assembly and compare the electrical behaviour of a conventional PV module and QatraTherm PV/T.</div>
 <section class="hero">
 <aside class="card"><div class="kicker">Weather inputs</div><h3>PVGIS · source data</h3>
-<div class="param"><label>Plane-of-array irradiance</label><div class="value">—<span class="unit">W/m²</span></div></div>
-<div class="param"><label>Ambient temperature</label><div class="value">—<span class="unit">°C</span></div></div>
-<div class="param"><label>Wind speed</label><div class="value">—<span class="unit">m/s</span></div></div>
-<div class="param"><label>Selected period</label><strong>2023–2025 · pending fetch</strong></div>
-<p class="smallnote">Weather values will populate from the archived hourly PVGIS dataset. No synthetic weather values are displayed.</p>
+<div class="param"><label>Plane-of-array irradiance</label><div class="value" id="ghi">—<span class="unit">W/m²</span></div></div>
+<div class="param"><label>Ambient temperature</label><div class="value" id="airtemp">—<span class="unit">°C</span></div></div>
+<div class="param"><label>Wind speed</label><div class="value" id="wind">—<span class="unit">m/s</span></div></div>
+<div class="param"><label>Selected period</label><strong>2023 · PVGIS SARAH3</strong></div>
+<button id="loadPvgis" class="action primary" style="margin-top:12px">Load real PVGIS hourly data</button><p id="dataStatus" class="smallnote">Source point: 33.7022° N, 5.8055° E (approximate plant location). Fetch 2023 hourly SARAH3 data.</p><label class="smallnote" for="dayPick">Selected day</label><input id="dayPick" type="date" value="2023-06-21" min="2023-01-01" max="2023-12-31" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff">
 </aside>
 <div class="stage"><div class="stagehead"><strong>PV / PV/T assembly</strong><span>Interactive 3D concept · radiator revealed behind the module</span></div><canvas id="scene"></canvas><div class="stagefoot"><div class="switches"><button id="pv" class="active">PV · standard</button><button id="pvt">PV/T · cooled</button></div><div class="controls"><button id="explode" class="action primary">Reveal radiator</button><button id="reset" class="action">Reset view</button></div></div></div>
-<aside class="card right"><div><div class="kicker">Electrical output</div><h3>Live model results</h3><div class="metric"><div class="smallnote">Conventional PV</div><div class="value">—<span class="unit">W</span></div></div><div class="metric"><div class="smallnote">PV/T gross</div><div class="value">—<span class="unit">W</span></div></div><div class="metric"><div class="smallnote">PV/T net</div><div class="value">—<span class="unit">W</span></div></div></div><div><div class="kicker">Thermal / hydraulic</div><h3>Cooling circuit</h3><div class="metric"><div class="smallnote">Cell temperature</div><div class="value">—<span class="unit">°C</span></div></div><div class="metric"><div class="smallnote">Coolant flow</div><div class="value">—<span class="unit">L/min</span></div></div><div class="metric"><div class="smallnote">Pump consumption</div><div class="value">—<span class="unit">W</span></div></div></div><div><span class="tag">Awaiting validated model</span><p class="smallnote">Values remain blank until the PVGIS series, module datasheet, radiator geometry and pump curve are verified.</p></div></aside>
+<aside class="card right"><div><div class="kicker">Electrical output</div><h3>Live model results</h3><div class="metric"><div class="smallnote">Conventional PV · estimated DC</div><div class="value" id="pvPower">—<span class="unit">W</span></div></div><div class="metric"><div class="smallnote">PV/T gross</div><div class="value" id="pvtGross">Pending<span class="unit">model</span></div></div><div class="metric"><div class="smallnote">PV/T net</div><div class="value" id="pvtNet">Pending<span class="unit">model</span></div></div></div><div><div class="kicker">Thermal / hydraulic</div><h3>Cooling circuit</h3><div class="metric"><div class="smallnote">PV cell temperature · NOCT estimate</div><div class="value" id="cellTemp">—<span class="unit">°C</span></div></div><div class="metric"><div class="smallnote">Coolant flow</div><div class="value">Pending<span class="unit">design</span></div></div><div class="metric"><div class="smallnote">Pump consumption</div><div class="value">Pending<span class="unit">pump curve</span></div></div></div><div><span class="tag">Awaiting validated model</span><p class="smallnote">Values remain blank until the PVGIS series, module datasheet, radiator geometry and pump curve are verified.</p></div></aside>
 </section>
-<section class="bottom"><div class="card chart"><div class="charttop"><div><div class="kicker">Time-series comparison</div><h3 style="margin:4px 0 0">Electrical power · one module</h3></div><div class="legend"><span><i class="dot"></i>PV baseline</span><span><i class="dot pvt"></i>PV/T net</span></div></div><div class="plot">Hourly PV and PV/T curves will render here after validated weather data and model outputs are loaded.<br> No illustrative or invented production series is shown.</div><div class="notice">Model integrity: chart and KPI values are intentionally unpopulated in this engineering preview. The 3D assembly is a visual concept, not a fabrication drawing.</div></div>
-<div class="card"><div class="kicker">Comparison boundary</div><h3>Net electrical energy</h3><div class="value" style="font-size:20px">PV/T gross − auxiliaries</div><p class="smallnote">Pump and controller electricity must be subtracted before claiming a net gain over conventional PV.</p><div class="smallnote">Reference module: JinkoSolar 550 Wp · provisional pending archived datasheet revision.</div></div></section>
+<section class="bottom"><div class="card chart"><div class="charttop"><div><div class="kicker">Time-series comparison</div><h3 style="margin:4px 0 0">Electrical power · one module</h3></div><div class="legend"><span><i class="dot"></i>PV baseline</span><span><i class="dot pvt"></i>PV/T net</span></div></div><canvas id="powerChart" class="plot" style="width:100%;height:180px;display:block"></canvas><div class="notice">PVGIS weather is modelled/reanalysis data, not on-site measurement. The PV curve is a first-order estimate using the provisional 550 Wp module, NOCT 45°C and Pmax coefficient −0.35%/°C. PV/T remains pending thermal and hydraulic parameters.</div></div>
+<div class="card"><div class="kicker">Comparison boundary</div><h3>Net electrical energy</h3><div class="value" style="font-size:20px">PV/T gross − auxiliaries</div><p class="smallnote">Pump and controller electricity must be subtracted before claiming a net gain over conventional PV.</p><div class="smallnote">Reference module: JinkoSolar 550 Wp · provisional datasheet inputs; verify exact model/revision before final results.</div></div></section>
 </main>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
@@ -59,4 +59,59 @@ document.querySelector('#reset').onclick=()=>{camera.position.set(3.8,3.1,5.2);c
 let drag=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(!drag)return;group.rotation.y+=(e.clientX-px)*.008;group.rotation.x+=(e.clientY-py)*.005;px=e.clientX;py=e.clientY});canvas.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.06:.94);camera.position.clampLength(3,10)},{passive:true});
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
 function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
-</script></body></html>
+</script>
+<script>
+const PVGIS={lat:33.7022,lon:5.8055,year:2023,peakWp:550,noct:45,gamma:-0.0035};
+let pvgisRows=[];
+const $=id=>document.getElementById(id);
+function pvgisPower(row){
+ const g=Number(row["G(i)"]??row["G(i) " ]??0),ta=Number(row.T2m??0);
+ const tc=ta+((PVGIS.noct-20)/800)*g;
+ const p=Math.max(0,PVGIS.peakWp*(g/1000)*(1+PVGIS.gamma*(tc-25)));
+ return {g,ta,tc,p,wind:Number(row.WS10m??0)};
+}
+function showDay(){
+ if(!pvgisRows.length)return;
+ const day=$("dayPick").value.replaceAll("-","");
+ const rows=pvgisRows.filter(r=>String(r.time||"").startsWith(day));
+ if(!rows.length){$("dataStatus").textContent="No hourly rows found for "+$("dayPick").value;return}
+ const vals=rows.map(pvgisPower);
+ const max=vals.reduce((a,b)=>b.p>a.p?b:a,vals[0]);
+ $("pvPower").innerHTML=max.p.toFixed(1)+'<span class="unit">W peak today</span>';
+ $("ghi").innerHTML=vals.reduce((s,x)=>s+x.g,0)/vals.length.toFixed?.(1) || "—";
+ const noon=vals.reduce((a,b)=>Math.abs(b.g-700)<Math.abs(a.g-700)?b:a,vals[0]);
+ $("ghi").innerHTML=noon.g.toFixed(1)+'<span class="unit">W/m² selected sample</span>';
+ $("airtemp").innerHTML=noon.ta.toFixed(1)+'<span class="unit">°C</span>';
+ $("wind").innerHTML=noon.wind.toFixed(1)+'<span class="unit">m/s</span>';
+ $("cellTemp").innerHTML=noon.tc.toFixed(1)+'<span class="unit">°C</span>';
+ drawChart(rows.map(pvgisPower));
+}
+function drawChart(values){
+ const c=$("powerChart"),ctx=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const pad={l:42,r:12,t:12,b:28},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,max=Math.max(100,...values.map(v=>v.p))*1.12;
+ ctx.font="11px system-ui";ctx.strokeStyle="#dce3d5";ctx.fillStyle="#687160";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((max*(1-i/4)).toFixed(0),5,y+4)}
+ ctx.fillText("Hour of day",w/2-25,h-6);
+ ctx.strokeStyle="#8b9b77";ctx.lineWidth=2.5;ctx.beginPath();
+ values.forEach((v,i)=>{let x=pad.l+pw*i/Math.max(1,values.length-1),y=pad.t+ph*(1-v.p/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ ctx.fillStyle="#53634a";ctx.fillText("PV baseline · estimated DC power",pad.l+4,12);
+}
+async function loadPVGIS(){
+ const b=$("loadPvgis");b.disabled=true;b.textContent="Fetching PVGIS…";$("dataStatus").textContent="Requesting hourly irradiance and weather from the European Commission PVGIS API…";
+ try{
+  const u=new URL("https://re.jrc.ec.europa.eu/api/v5_3/seriescalc");
+  Object.entries({lat:PVGIS.lat,lon:PVGIS.lon,startyear:2023,endyear:2023,outputformat:"json",components:1,angle:0,aspect:0,usehorizon:1,pvcalculation:0,raddatabase:"PVGIS-SARAH3"}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const response=await fetch(u.toString());if(!response.ok)throw new Error("PVGIS HTTP "+response.status);
+  const data=await response.json();pvgisRows=data?.outputs?.hourly||[];
+  if(!pvgisRows.length)throw new Error("PVGIS returned no hourly rows. Check endpoint/database availability.");
+  const meta=data.inputs?.location||data.meta?.inputs?.location||{};
+  $("dataStatus").textContent="Loaded "+pvgisRows.length.toLocaleString()+" hourly PVGIS rows · 2023 · SARAH3 · point 33.7022, 5.8055. Irradiance requested on horizontal plane; set module tilt/orientation before final POA comparison.";
+  const dates=[...new Set(pvgisRows.map(r=>String(r.time||"").slice(0,8)))];
+  if(dates.length){const d=dates[Math.floor(dates.length/2)];$("dayPick").value=d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8)}
+  showDay();
+ }catch(e){$("dataStatus").textContent="PVGIS fetch failed: "+e.message+". The page may be blocked by browser CORS/network policy; use scripts/fetch_pvgis.py to retrieve and archive the same source data."}
+ finally{b.disabled=false;b.textContent="Load real PVGIS hourly data"}
+}
+$("loadPvgis").addEventListener("click",loadPVGIS);$("dayPick").addEventListener("change",showDay);
+</script>\n</body></html>
