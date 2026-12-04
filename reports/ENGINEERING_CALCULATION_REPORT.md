@@ -249,7 +249,7 @@ Ppump = deltaP * (mdot/rho) / eta_pump
 Pnet,PVT = Pgross,PVT - Ppump
 ```
 
-This is a reduced-order steady-state model intended for live sensitivity analysis, not a validated collector simulation. UA is an effective user input, not a measured heat-exchanger coefficient. The assumed solar absorptance, convective heat-loss coefficients, pressure drop, pump efficiency, coolant inlet temperature and flow rate must be replaced by measured or manufacturer-supported values. Thermal storage, pipe losses, transient thermal capacitance, pump curve, controller consumption and water-side fouling are not yet modelled.
+This is a reduced-order steady-state model intended for live sensitivity analysis, not a validated collector simulation. UA is an effective user input, not a measured heat-exchanger coefficient. The assumed solar absorptance, convective heat-loss coefficients, pressure drop, pump efficiency, coolant inlet temperature and flow rate must be replaced by measured or manufacturer-supported values. The nominal UA slider is scaled with mass flow using an explicitly provisional power-law relation, UA_eff = UA_nominal × (m_dot / 0.05)^0.8; this is a sensitivity approximation, not a calibrated heat-transfer correlation for a selected channel geometry. Thermal storage, pipe losses, transient thermal capacitance, pump curve, controller consumption and water-side fouling are not yet modelled.
 
 ### 13.4 Display and interpretation
 
